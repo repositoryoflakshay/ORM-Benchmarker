@@ -7,9 +7,9 @@ import jakarta.persistence.Id;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data               // Adds getters, setters, toString, etc.
-@NoArgsConstructor  // A no-args constructor, which JPA needs
-@Entity             // Mark this as a JPA entity
+@Data               
+@NoArgsConstructor  
+@Entity             
 public class BenchmarkEntity {
 
     @Id

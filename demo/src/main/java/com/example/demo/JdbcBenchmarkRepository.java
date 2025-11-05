@@ -11,7 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 
-@Service("jdbcRepository") // Give it a specific name
+@Service("jdbcRepository") 
 public class JdbcBenchmarkRepository implements BenchmarkRepository {
 
     @Autowired
@@ -19,11 +19,8 @@ public class JdbcBenchmarkRepository implements BenchmarkRepository {
 
     @Override
     public BenchmarkEntity save(BenchmarkEntity entity) {
-        // H2 will auto-generate the ID
         jdbcTemplate.update("INSERT INTO benchmark_entity (name, data) VALUES (?, ?)",
                 entity.getName(), entity.getData());
-        // For simplicity, we won't fetch the generated ID.
-        // In a real app, you would. For a benchmark, this is fine.
         return entity; 
     }
 
@@ -41,20 +38,18 @@ public class JdbcBenchmarkRepository implements BenchmarkRepository {
         }
     }
 
-    // This is the *correct* way to do batch inserts in JDBC
     @Override
     public void saveAll(List<BenchmarkEntity> entities) {
         jdbcTemplate.batchUpdate(
                 "INSERT INTO benchmark_entity (name, data) VALUES (?, ?)",
                 entities,
-                100, // Batch size
+                100, 
                 (PreparedStatement ps, BenchmarkEntity entity) -> {
                     ps.setString(1, entity.getName());
                     ps.setString(2, entity.getData());
                 });
     }
 
-    // A helper class to map a SQL row to our Java object
     private static class BenchmarkEntityRowMapper implements RowMapper<BenchmarkEntity> {
         @Override
         public BenchmarkEntity mapRow(ResultSet rs, int rowNum) throws SQLException {

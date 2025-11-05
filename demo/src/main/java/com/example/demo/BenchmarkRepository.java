@@ -3,14 +3,10 @@ package com.example.demo;
 import java.util.List;
 import java.util.Optional;
 
-// The common interface for all our tests
-public interface BenchmarkRepository {
-    // Test 1: Save a single entity
-    BenchmarkEntity save(BenchmarkEntity entity);
+public interface BenchmarkRepository { // Interface for test
+    BenchmarkEntity save(BenchmarkEntity entity); // It saves a single entity (test 1)
 
-    // Test 2: Find a single entity by ID
-    Optional<BenchmarkEntity> findById(Long id);
+    Optional<BenchmarkEntity> findById(Long id); // It finds a single entity by ID (test 2)
 
-    // Test 3: Save a batch of entities
-    void saveAll(List<BenchmarkEntity> entities);
+    void saveAll(List<BenchmarkEntity> entities); // It saves a batch of entities (it is the test 3 of testing)
 }
