@@ -1,13 +1,13 @@
 package com.example.demo;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 @Component
 public class BenchmarkRunner implements CommandLineRunner {
@@ -29,7 +29,7 @@ public class BenchmarkRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         System.out.println("=========================================");
-        System.out.println("🚀 STARTING ORM BENCHMARK 🚀");
+        System.out.println(" STARTING ORM BENCHMARK ");
         System.out.println("(SQL logs will print below as tests run...)");
         System.out.println("=========================================");
 
@@ -39,7 +39,7 @@ public class BenchmarkRunner implements CommandLineRunner {
 
         
         System.out.println("\n\n=========================================");
-        System.out.println("🏁 BENCHMARK COMPLETE - FINAL RESULTS 🏁");
+        System.out.println(" BENCHMARK COMPLETE - FINAL RESULTS ");
         System.out.println("=========================================");
 
         System.out.println("+-------------------+---------------+-------------+");
